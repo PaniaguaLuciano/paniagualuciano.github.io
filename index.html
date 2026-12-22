@@ -1,156 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luciano Paniagua | Portfolio</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Luciano A. Paniagua, electrical engineering student at UTEP working in power systems, AI and embedded hardware.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Luciano A. Paniagua | Engineering Portfolio</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="nav container">
-      <a class="brand" href="#top">Luciano A. Paniagua</a>
-      <ul class="nav-links">
-        <li><a href="#top">About</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="resume.html">Resume</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Luciano A. Paniagua</a>
+      <ul class="nav-links"><li><a href="index.html" aria-current="page">About</a></li><li><a href="research.html">Research</a></li><li><a href="projects.html">Projects</a></li><li><a href="resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul>
     </nav>
   </header>
-
-  <main id="top" class="container">
-    <section class="hero">
-      <p class="eyebrow">Electrical Engineering Student at UTEP</p>
-      <h1>From data to decisions in critical infrastructure.</h1>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="resume.html">Resume</a>
-        <a class="btn btn-ghost" href="research.html">Research</a>
-        <a class="btn btn-ghost" href="projects.html">Projects</a>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <h2>About Me</h2>
-      <div class="about-grid">
-        <div>
-          <p>
-            I am a <strong>second-year Electrical Engineering student</strong> at the University of Texas at El Paso (UTEP) with a <strong>3.94 GPA</strong>, where I conduct research in the <a class="ieee-link" href="https://www.utep.edu/engineering/pres/" target="_blank" rel="noopener noreferrer">Power &amp; Renewable Energy Systems (PRES) Lab</a>. Since my second semester, I have focused on applying <strong>machine learning</strong> and <strong>data-driven methods</strong> to modern power system challenges, including renewable energy forecasting and grid resilience.
-          </p>
-          <p>
-            I previously interned at <a class="ieee-link" href="https://www.llnl.gov/" target="_blank" rel="noopener noreferrer">Lawrence Livermore National Laboratory (LLNL)</a> as a Power Systems Intern and have accepted a <strong>return offer for Summer 2026</strong>. My work spans both academic research and national lab applications, bridging theory with real-world energy systems.
-          </p>
-          <p>
-            At UTEP, I have served as a <strong>lead (first) author</strong> on multiple peer-reviewed papers accepted to IEEE conferences, with research covering probabilistic load forecasting, and LLMs for grid operations, and, most recently, data centers as virtual power plants. I have also collaborated with industry partners such as Eaton, contributing to research on <strong>transformer monitoring and diagnostics</strong>.
-          </p>
-          <p>
-            My broader interests lie in <strong>power systems</strong>, <strong>renewable energy integration</strong>, and the role of <strong>AI in modernizing the electrical grid</strong>. I am particularly motivated by large-scale challenges in energy reliability, sustainability, and efficiency. Beyond engineering, I hold strong interests in economics, philosophy, politics, and history, which inform my perspective on complex systems and long-term societal challenges.
-          </p>
-        </div>
-        <figure class="about-photo-wrap">
-          <img class="about-photo" src="Luciano_ID.jpg" alt="Luciano A. Paniagua portrait" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <section id="research" class="section">
-      <h2>Research</h2>
-      <p>Peer-reviewed conference papers in power systems, forecasting, and AI-assisted grid operations.</p>
-      <div class="list">
-        <article class="doc-bg-notes">
-          <h3><a class="doc-title-link" href="research.html#paper-sustech-2026">Datacenters as Virtual Power Plants</a></h3>
-          <p>Coordinated demand flexibility for transmission-level congestion mitigation using grid-aware stress signals.</p>
-        </article>
-        <article class="doc-bg-wind">
-          <h3><a class="doc-title-link" href="research.html#paper-greentech-2026">Context-Aligned LLMs for Critical Grid Events</a></h3>
-          <p>RAG-enabled operator decision support for emergency procedures, compliance interpretation, and event response.</p>
-        </article>
-        <article class="doc-bg-load">
-          <h3><a class="doc-title-link" href="research.html#paper-naps-2025">Probabilistic Electric Load Forecasting</a></h3>
-          <p>LSTM-based uncertainty quantification with calibrated prediction intervals for short-term load demand.</p>
-        </article>
-      </div>
-      <a class="inline-link" href="research.html">View Document Library</a>
-    </section>
-
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Open to internships, collaborations, and research opportunities.</p>
-      <div class="contact-links">
-        <a href="mailto:lapaniaguaoliv@miners.utep.edu">lapaniaguaoliv@miners.utep.edu</a>
-        <a href="https://github.com/PaniaguaLuciano" target="_blank" rel="noopener noreferrer">github.com/PaniaguaLuciano</a>
-        <a href="https://www.linkedin.com/in/luciano-paniagua" target="_blank" rel="noopener noreferrer">linkedin.com/in/luciano-paniagua</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <p>© 2026 Luciano A. Paniagua</p>
-  </footer>
-  <script>
-    const navHashLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-    const navSections = navHashLinks
-      .map((link) => {
-        const hash = link.getAttribute("href");
-        const section = document.getElementById(hash.slice(1));
-        return section ? { hash, section } : null;
-      })
-      .filter(Boolean);
-
-    function setActiveNav(hash) {
-      navHashLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === hash);
-      });
-    }
-
-    function updateActiveFromScroll() {
-      const marker = window.scrollY + 120;
-      let activeHash = navSections[0]?.hash || "";
-
-      for (const item of navSections) {
-        if (item.section.offsetTop <= marker) {
-          activeHash = item.hash;
-        }
-      }
-
-      if (activeHash) {
-        setActiveNav(activeHash);
-      }
-    }
-
-    navHashLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        setActiveNav(link.getAttribute("href"));
-      });
-    });
-
-    if (window.location.hash && navSections.some((item) => item.hash === window.location.hash)) {
-      setActiveNav(window.location.hash);
-    } else {
-      updateActiveFromScroll();
-    }
-
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    window.addEventListener("hashchange", updateActiveFromScroll);
-
-    function triggerContactShake() {
-      const contact = document.getElementById("contact");
-      if (!contact) return;
-      contact.classList.remove("contact-shake");
-      void contact.offsetWidth;
-      contact.classList.add("contact-shake");
-      setTimeout(() => contact.classList.remove("contact-shake"), 420);
-    }
-
-    document.querySelectorAll('a[href="#contact"]').forEach((link) => {
-      link.addEventListener("click", triggerContactShake);
-    });
-  </script>
+  <main class="container" id="main">
+<section class="profile">
+  <div class="profile-copy">
+    <p class="kicker">University of Texas at El Paso</p>
+    <h1>Luciano A. Paniagua</h1>
+    <p class="subtitle">Electrical Engineering &amp; Applied AI</p>
+    <p class="intro">I’m an electrical engineering student and researcher working at the intersection of power systems, machine learning, and embedded hardware. I’m interested in building reliable, intelligent systems that address real engineering problems.</p>
+    <p class="profile-facts">B.S. Electrical Engineering · Minor in Mathematics<br>Expected graduation: Spring 2028 · GPA: 3.96 / 4.00</p>
+    <div class="actions"><a class="button primary" href="resume.html">View résumé</a><a class="button" href="research.html">Research</a><a class="text-link" href="mailto:lapaniaguaoliv@miners.utep.edu">Email me</a></div>
+  </div>
+  <figure class="portrait"><img src="Luciano_ID.jpg" alt="Luciano A. Paniagua" width="300" height="360"></figure>
+</section>
+<section class="section" id="about"><h2>About</h2>
+<p>My research began in UTEP’s <a href="https://www.utep.edu/engineering/pres/">Power &amp; Renewable Energy Systems Laboratory</a>, where I worked on forecasting, transformer diagnostics, and AI-assisted grid operations. I am now exploring resource-efficient and cognitively inspired AI with the Computational Intelligence for Collective Impact (CiCi) Laboratory.</p>
+<p>I spent two summers at <a href="https://www.llnl.gov/">Lawrence Livermore National Laboratory</a>, working on embedded systems and power-grid simulation. I also serve as president of the IEEE UTEP Student Branch, connecting students with engineers, researchers, and industry.</p>
+</section>
+<section class="section"><h2>Experience</h2><div class="entries">
+<article class="entry"><div class="entry-date">Current</div><div><h3>CiCi Laboratory · UTEP</h3><p>Undergraduate Research Assistant — small reasoning models and accessible AI.</p></div></article>
+<article class="entry"><div class="entry-date">Summer 2026</div><div><h3>Lawrence Livermore National Laboratory</h3><p>Software Development Intern — transmission-scale simulation, analysis and visualization.</p></div></article>
+<article class="entry"><div class="entry-date">Summer 2025</div><div><h3>Lawrence Livermore National Laboratory</h3><p>Embedded Systems Intern — hardware-in-the-loop testing, PLC communications and integration.</p></div></article>
+<article class="entry"><div class="entry-date">2024–2026</div><div><h3>PRES Laboratory · UTEP</h3><p>Undergraduate Research Assistant — data-driven power systems and transformer reliability.</p></div></article>
+</div></section>
+<section class="section"><h2>Selected research</h2><div class="entries"><article class="entry"><div class="entry-date">2026 · NAPS</div><div><h3><a href="research.html#paper-naps-2026">Probabilistic ML for Fault Diagnosis and Remaining Useful Life Estimation of Power Transformers</a></h3><p>Machine learning for monitoring power transformer health and reliability.</p></div></article><article class="entry"><div class="entry-date">2026 · SusTech</div><div><h3><a href="research.html#paper-sustech-2026">Coordinated Datacenters as Virtual Power Plants: Demand Flexibility for Transmission-Level Congestion Mitigation</a></h3></div></article><article class="entry"><div class="entry-date">2026 · GreenTech</div><div><h3><a href="research.html#paper-greentech-2026">Context-Aligned Large Language Models for Situational Awareness in Critical Grid Events</a></h3></div></article><article class="entry"><div class="entry-date">2025 · NAPS</div><div><h3><a href="research.html#paper-naps-2025">Uncertainty Quantification of Electric Load Demand Forecasts Using Probabilistic Deep Learning Models</a></h3></div></article></div><a class="text-link" href="research.html">View research and papers</a></section>
+<section class="section"><h2>Selected projects</h2><div class="entries"><article class="entry"><div class="entry-date">Embedded systems</div><div><h3><a href="projects.html#man-down">Man Down Radio</a></h3><p>Wireless safety and emergency alert system using an MSP432 microcontroller and LoRa.</p></div></article><article class="entry"><div class="entry-date">Applied AI</div><div><h3><a href="projects.html#gridops">GridOps AI/LLM Assistant</a></h3><p>Local retrieval-augmented language model for grid-operator decision support.</p></div></article></div><a class="text-link" href="projects.html">View all projects</a></section><section class="section contact" id="contact"><h2>Contact</h2><p>For research collaborations and professional inquiries, please reach out by email.</p><ul class="contact-links"><li><a href="mailto:lapaniaguaoliv@miners.utep.edu">Email</a></li><li><a href="https://www.linkedin.com/in/luciano-paniagua" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/PaniaguaLuciano" rel="noopener noreferrer">GitHub</a></li></ul></section></main>
+  <footer class="container footer"><span>© 2026 Luciano A. Paniagua</span><a href="index.html">Back to home</a></footer>
 </body>
 </html>
