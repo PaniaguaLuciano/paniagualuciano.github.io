@@ -8,7 +8,7 @@
   );
 
   // A concealed field of small, randomized ASCII punctuation. Its
-  // position and symbol are fixed so sweeping the cursor reveals the same field.
+  // symbols and grid are fixed, with a tiny, deterministic drift during decay.
   const SYMBOLS = ["+", "&", "~", "*", "+", "~", "*", ":", ".", "-", "=", "#", "%", "/", "\\", "|", "^", "!"];
   const GRID_X = 7;
   const GRID_Y = 10;
@@ -136,7 +136,10 @@
       const opacity = opacityAt(cell, now);
       context.fillStyle = `rgba(${cell.color}, ${opacity})`;
       context.shadowColor = `rgba(${cell.color}, ${opacity * 0.37})`;
-      context.fillText(cell.char, cell.x, cell.y);
+      // Stay pinned during the short reveal hold, then drift just a couple
+      // of pixels as the glyph fades. Its identity and grid origin never change.
+      const drift = smoothstep((now - cell.born - HOLD_MS) / FADE_MS);
+      context.fillText(cell.char, cell.x + cell.driftX * drift, cell.y + cell.driftY * drift);
     }
     context.restore();
     if (visible.size) frame = requestAnimationFrame(render);
@@ -174,7 +177,10 @@
         const old = visible.get(key);
         const existing = old ? opacityAt(old, now) : 0;
         visible.delete(key);
-        visible.set(key, { ...symbol, x: gx, y: gy, born: now, brightness: Math.max(brightness, existing) });
+        const driftSeed = hashAt(col, row, 181);
+        const driftX = ((driftSeed & 255) / 255 - 0.5) * 2.4;
+        const driftY = -1.2 - ((driftSeed >>> 8) & 255) / 255 * 1.2;
+        visible.set(key, { ...symbol, x: gx, y: gy, born: now, driftX, driftY, brightness: Math.max(brightness, existing) });
       }
     }
     while (visible.size > MAX_CELLS) visible.delete(visible.keys().next().value);
