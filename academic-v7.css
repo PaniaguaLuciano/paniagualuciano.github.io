@@ -11,8 +11,8 @@
 html {
   scroll-padding-top: 1rem;
   min-height: 100%;
-  background-color: #302465;
-  background-image: url("circuit-traces-v2.svg"), linear-gradient(165deg, #302465 0%, #285c74 48%, #19865d 100%);
+  background-color: #233653;
+  background-image: url("circuit-traces-v2.svg"), linear-gradient(165deg, #233653 0%, #52779c 48%, #96a7b5 100%);
   background-size: 320px 420px, cover;
   background-repeat: repeat, no-repeat;
   background-attachment: fixed, fixed;
