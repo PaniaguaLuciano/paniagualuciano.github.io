@@ -11,9 +11,11 @@
 html {
   scroll-padding-top: 1rem;
   min-height: 100%;
-  background: #607b94;
-  background-image: linear-gradient(155deg, #607b94, #96a7b5);
-  background-attachment: fixed;
+  background-color: #233653;
+  background-image: url("circuit-traces.svg"), linear-gradient(165deg, #233653 0%, #52779c 48%, #a48ba7 100%);
+  background-size: 320px 420px, cover;
+  background-repeat: repeat, no-repeat;
+  background-attachment: fixed, fixed;
 }
 body {
   margin: 0;
@@ -85,9 +87,33 @@ main > .section:first-child { border-top: 0; }
   body { font-size: 1.0625rem; }
   .container { width: 100%; padding-inline: 1rem; box-shadow: none; }
   .masthead { padding-top: 1.4rem; }
-  .nav-links li { padding-inline: .55rem; }
-  .nav-links li:first-child { padding-inline-start: 0; }
+  html { background: #fff; }
+  .masthead nav { padding: .25rem 0; }
+  .nav-links {
+    align-items: center;
+    justify-content: space-between;
+    gap: .2rem .45rem;
+    font-size: 1rem;
+  }
+  .nav-links li, .nav-links li:first-child {
+    padding: 0;
+    min-width: 0;
+  }
+  .nav-links li + li { border-inline-start: 0; }
+  .nav-links a {
+    display: block;
+    padding-block: .45rem;
+    text-align: center;
+  }
   .bio .portrait { width: 7rem; margin-left: 1rem; }
+}
+@media (max-width: 340px) {
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .15rem .4rem;
+    justify-items: start;
+  }
 }
 @media (max-width: 380px) {
   .bio .portrait { float: none; margin: 0 0 .75rem; }
