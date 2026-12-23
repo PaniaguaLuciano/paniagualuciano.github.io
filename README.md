@@ -5,7 +5,7 @@ Live at [lucianopaniagua.com](https://lucianopaniagua.com/), hosted through GitH
 This is a build-free static site. No package installation or JavaScript is required.
 
 - `index.html` — biography, research, experience, education and contact.
-- `resume.html` — résumé and CV links.
+- `LucianoPaniagua_Resume.pdf` — current résumé; `resume.html` redirects to the PDF.
 - `style.css` and `circuit-traces.svg` — shared responsive styling and background.
 - `docs/` — research PDFs.
 - `CNAME` — custom domain.
