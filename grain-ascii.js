@@ -12,9 +12,12 @@
   const SYMBOLS = ["+", "&", "~", "*", "+", "~", "*", ":", ".", "-", "=", "#", "%", "/", "\\", "|", "^", "!"];
   const GRID_X = 7;
   const GRID_Y = 10;
-  const FADE_MS = 640;
-  const MIN_SPEED = 0.32;
-  const MAX_CELLS = 620;
+  const HOLD_MS = 90;
+  const FADE_MS = 560;
+  const LIFETIME_MS = HOLD_MS + FADE_MS;
+  const MIN_SPEED = 0.28;
+  const MAX_CELLS = 680;
+  const PALETTE = ["239, 249, 255", "190, 229, 255", "170, 240, 247", "215, 238, 255", "244, 251, 255"];
   const visible = new Map();
 
   let canvas = null;
@@ -70,18 +73,44 @@
     resize();
   }
 
+  function smoothstep(t) {
+    const v = Math.max(0, Math.min(1, t));
+    return v * v * (3 - 2 * v);
+  }
+
+  function hashAt(col, row, seed = 0) {
+    let h = Math.imul(col + 31 + seed, 374761393) + Math.imul(row + 17 - seed, 668265263);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+
+  function densityAt(col, row) {
+    // Interpolated coarse noise produces gentle patches, not a visible tile.
+    const x = col / 9;
+    const y = row / 7;
+    const i = Math.floor(x);
+    const j = Math.floor(y);
+    const u = smoothstep(x - i);
+    const v = smoothstep(y - j);
+    const value = (a, b) => hashAt(a, b, 113) / 4294967295;
+    const top = value(i, j) * (1 - u) + value(i + 1, j) * u;
+    const bottom = value(i, j + 1) * (1 - u) + value(i + 1, j + 1) * u;
+    return 0.42 + 0.54 * (top * (1 - v) + bottom * v);
+  }
+
   function symbolAt(col, row) {
-    // A deterministic spatial hash randomizes the field without flicker.
-    let hash = Math.imul(col + 31, 374761393) + Math.imul(row + 17, 668265263);
-    hash = Math.imul(hash ^ (hash >>> 13), 1274126177);
-    hash = (hash ^ (hash >>> 16)) >>> 0;
-    if (hash % 7 === 0) return " ";
-    return SYMBOLS[(hash >>> 8) % SYMBOLS.length];
+    const h = hashAt(col, row);
+    if (h / 4294967295 > densityAt(col, row)) return null;
+    return {
+      char: SYMBOLS[(hashAt(col, row, 37) >>> 8) % SYMBOLS.length],
+      color: PALETTE[(hashAt(col, row, 71) >>> 8) % PALETTE.length]
+    };
   }
 
   function opacityAt(cell, now) {
-    const age = Math.max(0, Math.min(1, (now - cell.born) / FADE_MS));
-    return cell.brightness * Math.pow(1 - age, 1.65);
+    const age = now - cell.born;
+    if (age <= HOLD_MS) return cell.brightness;
+    return cell.brightness * (1 - smoothstep((age - HOLD_MS) / FADE_MS));
   }
 
   function render(now) {
@@ -97,47 +126,55 @@
     context.font = '600 10.5px ui-monospace, Consolas, "Liberation Mono", monospace';
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.shadowBlur = 1.5;
+    context.shadowBlur = 1.3;
 
     for (const [key, cell] of visible) {
-      if (now - cell.born >= FADE_MS) {
+      if (now - cell.born >= LIFETIME_MS) {
         visible.delete(key);
         continue;
       }
       const opacity = opacityAt(cell, now);
-      context.fillStyle = `rgba(228, 247, 255, ${opacity})`;
-      context.shadowColor = `rgba(151, 215, 255, ${opacity * 0.48})`;
+      context.fillStyle = `rgba(${cell.color}, ${opacity})`;
+      context.shadowColor = `rgba(${cell.color}, ${opacity * 0.37})`;
       context.fillText(cell.char, cell.x, cell.y);
     }
     context.restore();
     if (visible.size) frame = requestAnimationFrame(render);
   }
 
-  function reveal(x, y, side, now, strength) {
-    const radius = 30 + 10 * strength;
-    const minCol = Math.max(0, Math.floor((x - radius) / GRID_X));
-    const maxCol = Math.min(Math.floor(width / GRID_X), Math.ceil((x + radius) / GRID_X));
-    const minRow = Math.max(0, Math.floor((y - radius) / GRID_Y));
-    const maxRow = Math.min(Math.floor(height / GRID_Y), Math.ceil((y + radius) / GRID_Y));
+  function reveal(x0, y0, x1, y1, side, now, strength) {
+    // A continuous, softly feathered brush sweeps along the pointer path.
+    // Faster sweeps widen the brush, and each grid cell is evaluated just once.
+    const radius = 25 + 23 * strength;
+    const minCol = Math.max(0, Math.floor((Math.min(x0, x1) - radius) / GRID_X));
+    const maxCol = Math.min(Math.floor(width / GRID_X), Math.ceil((Math.max(x0, x1) + radius) / GRID_X));
+    const minRow = Math.max(0, Math.floor((Math.min(y0, y1) - radius) / GRID_Y));
+    const maxRow = Math.min(Math.floor(height / GRID_Y), Math.ceil((Math.max(y0, y1) + radius) / GRID_Y));
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const len2 = dx * dx + dy * dy;
 
     for (let row = minRow; row <= maxRow; row++) {
       for (let col = minCol; col <= maxCol; col++) {
         const gx = col * GRID_X + GRID_X / 2;
         const gy = row * GRID_Y + GRID_Y / 2;
         if ((side < 0 && gx >= panelLeft) || (side > 0 && gx <= panelRight)) continue;
-        const distance = Math.hypot(gx - x, gy - y);
-        if (distance >= radius || gx > width || gy > height) continue;
-        const char = symbolAt(col, row);
-        if (char === " ") continue;
+        if (gx > width || gy > height) continue;
 
-        // A soft brush edge illuminates the fixed character field.
-        const feather = Math.pow(1 - distance / radius, 0.7);
-        const brightness = (0.52 + 0.4 * strength) * feather;
+        const t = len2 ? Math.max(0, Math.min(1, ((gx - x0) * dx + (gy - y0) * dy) / len2)) : 0;
+        const distance = Math.hypot(gx - (x0 + dx * t), gy - (y0 + dy * t));
+        if (distance >= radius) continue;
+        const symbol = symbolAt(col, row);
+        if (!symbol) continue;
+
+        const feather = 1 - smoothstep(distance / radius);
+        const brightness = (0.63 + 0.29 * strength) * feather;
+        if (brightness < 0.012) continue;
         const key = col + "," + row;
         const old = visible.get(key);
         const existing = old ? opacityAt(old, now) : 0;
         visible.delete(key);
-        visible.set(key, { char, x: gx, y: gy, born: now, brightness: Math.max(brightness, existing) });
+        visible.set(key, { ...symbol, x: gx, y: gy, born: now, brightness: Math.max(brightness, existing) });
       }
     }
     while (visible.size > MAX_CELLS) visible.delete(visible.keys().next().value);
@@ -165,12 +202,10 @@
       const len = Math.min(distance, 110);
       const nx = dx / distance;
       const ny = dy / distance;
-      const strength = Math.min(1, (speed - MIN_SPEED) / 1.6);
-      const samples = Math.max(1, Math.ceil(len / 8));
-      for (let i = 0; i <= samples; i++) {
-        const remaining = len * (1 - i / samples);
-        reveal(x - nx * remaining, y - ny * remaining, side, now, strength);
-      }
+      const target = Math.min(1, (speed - MIN_SPEED) / 1.6);
+      const strength = (previous.strength ?? target) * 0.58 + target * 0.42;
+      point.strength = strength;
+      reveal(x - nx * len, y - ny * len, x, y, side, now, strength);
       if (visible.size && !frame) frame = requestAnimationFrame(render);
     }
     previous = point;
