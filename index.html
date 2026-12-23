@@ -6,48 +6,52 @@
   <meta name="description" content="Luciano A. Paniagua, electrical engineering student at UTEP working in power systems, AI and embedded hardware.">
   <meta name="theme-color" content="#ffffff">
   <title>Luciano A. Paniagua</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=academic2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="container">
-  <header class="home-header">
-    <h1>Luciano A. Paniagua</h1>
+  <header class="masthead">
+    <h1 class="site-name">Luciano A. Paniagua</h1>
     <p class="affiliation">Electrical Engineering · The University of Texas at El Paso</p>
     <nav aria-label="Main navigation">
-      <ul class="nav-links"><li><a href="#about" aria-current="page">Bio</a></li><li><a href="#publications">Research</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul class="nav-links">
+        <li><a href="index.html#about">Bio</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
     </nav>
   </header>
   <main id="main">
-    <section class="bio" id="about" aria-labelledby="bio-heading">
-      <div class="bio-text">
-        <h2 id="bio-heading" class="visually-hidden">Biography</h2>
-        <p>I'm an electrical engineering student at the University of Texas at El Paso, where I work on machine learning, power systems, and embedded hardware. My research interests include resource-efficient AI, intelligent energy systems, and the intersection of software and hardware.</p>
-        <p>I currently work in UTEP's Computational Intelligence for Collective Impact (CiCi) Laboratory, after conducting power systems research in the <a href="https://www.utep.edu/engineering/pres/">PRES Laboratory</a>. I previously spent two summers at <a href="https://www.llnl.gov/">Lawrence Livermore National Laboratory</a> and serve as president of the IEEE UTEP Student Branch.</p>
-        <p class="bio-links"><a href="mailto:lapaniaguaoliv@miners.utep.edu">Email</a> · <a href="https://github.com/PaniaguaLuciano">GitHub</a> · <a href="https://www.linkedin.com/in/luciano-paniagua">LinkedIn</a> · <a href="resume.html">Résumé</a></p>
-      </div>
-      <figure class="portrait"><img src="Luciano_ID.jpg" alt="Luciano A. Paniagua" width="160" height="160"></figure>
+    <section class="section bio" id="about" aria-labelledby="bio-heading">
+      <h2 id="bio-heading">Brief bio</h2>
+      <figure class="portrait"><img src="Luciano_ID.jpg" alt="Luciano A. Paniagua" width="150" height="180"></figure>
+      <p>I'm an electrical engineering student at the University of Texas at El Paso, where I work on machine learning, power systems, and embedded hardware. My research interests include resource-efficient AI, intelligent energy systems, and the intersection of software and hardware.</p>
+      <p>I currently work in UTEP's Computational Intelligence for Collective Impact (CiCi) Laboratory, after conducting power systems research in the <a href="https://www.utep.edu/engineering/pres/">PRES Laboratory</a>. I previously spent two summers at <a href="https://www.llnl.gov/">Lawrence Livermore National Laboratory</a> and serve as president of the IEEE UTEP Student Branch.</p>
+      <p class="bio-links"><a href="mailto:lapaniaguaoliv@miners.utep.edu">Email</a> · <a href="https://github.com/PaniaguaLuciano">GitHub</a> · <a href="https://www.linkedin.com/in/luciano-paniagua">LinkedIn</a> · <a href="resume.html">Résumé</a></p>
     </section>
     <section class="section" id="publications">
       <h2>Research papers</h2>
-      <ol class="publications">
+      <ul class="publications">
         <li><a class="paper-title" href="research.html#paper-naps-2026">Probabilistic ML for Fault Diagnosis and Remaining Useful Life Estimation of Power Transformers</a><div class="venue">North American Power Symposium (NAPS), 2026.</div></li>
         <li><a class="paper-title" href="research.html#paper-sustech-2026">Coordinated Datacenters as Virtual Power Plants: Demand Flexibility for Transmission-Level Congestion Mitigation</a><div class="venue">IEEE Conference on Technologies for Sustainability (SusTech), 2026. <a class="pdf-link" href="docs/coordinated-datacenters-as-virtual-power-plants-demand-flexibility-for-transmission-level-congestion.pdf">[PDF]</a></div></li>
         <li><a class="paper-title" href="research.html#paper-greentech-2026">Context-Aligned Large Language Models for Situational Awareness in Critical Grid Events</a><div class="venue">IEEE Green Technologies Conference (GreenTech), 2026. <a class="pdf-link" href="docs/context-aligned-large-language-models-for-situational-awareness-in-critical-grid-events.pdf">[PDF]</a></div></li>
         <li><a class="paper-title" href="research.html#paper-naps-2025">Uncertainty Quantification of Electric Load Demand Forecasts Using Probabilistic Deep Learning Models</a><div class="venue">North American Power Symposium (NAPS), 2025. <a class="pdf-link" href="docs/uncertainty-quantification-of-electric-load-demand-forecasts-using-probabilistic-deep-learning-models.pdf">[PDF]</a></div></li>
-      </ol>
+      </ul>
       <p><a href="research.html">Abstracts and conference information</a></p>
     </section>
     <section class="section" id="experience">
       <h2>Experience</h2>
-      <dl class="timeline">
-        <dt>Current</dt><dd><strong>CiCi Laboratory, UTEP.</strong> Undergraduate Research Assistant — small reasoning models and accessible AI.</dd>
-        <dt>Summer 2026</dt><dd><strong>Lawrence Livermore National Laboratory.</strong> Software Development Intern — transmission-scale simulation, analysis and visualization.</dd>
-        <dt>Summer 2025</dt><dd><strong>Lawrence Livermore National Laboratory.</strong> Embedded Systems Intern — hardware-in-the-loop testing, PLC communications and integration.</dd>
-        <dt>2024–2026</dt><dd><strong>PRES Laboratory, UTEP.</strong> Undergraduate Research Assistant — machine learning for power systems and transformer reliability.</dd>
-      </dl>
+      <ul class="timeline">
+        <li>Current: <strong>CiCi Laboratory, UTEP.</strong> Undergraduate Research Assistant — small reasoning models and accessible AI.</li>
+        <li>Summer 2026: <strong>Lawrence Livermore National Laboratory.</strong> Software Development Intern — transmission-scale simulation, analysis and visualization.</li>
+        <li>Summer 2025: <strong>Lawrence Livermore National Laboratory.</strong> Embedded Systems Intern — hardware-in-the-loop testing, PLC communications and integration.</li>
+        <li>2024–2026: <strong>PRES Laboratory, UTEP.</strong> Undergraduate Research Assistant — machine learning for power systems and transformer reliability.</li>
+      </ul>
     </section>
     <section class="section" id="education">
       <h2>Education</h2>
@@ -68,7 +72,7 @@
       <p><a href="https://www.linkedin.com/in/luciano-paniagua">LinkedIn</a> · <a href="https://github.com/PaniaguaLuciano">GitHub</a> · <a href="resume.html">Résumé / CV</a></p>
     </section>
   </main>
-  <footer class="footer"><span>© 2026 Luciano A. Paniagua</span><a href="#main">Back to top</a></footer>
+  <footer class="footer"><span>© 2026 Luciano A. Paniagua</span><a href="index.html">Home</a></footer>
 </div>
 </body>
 </html>
