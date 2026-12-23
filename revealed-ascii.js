@@ -7,34 +7,14 @@
     "(hover: hover) and (pointer: fine) and (min-width: 945px) and (prefers-reduced-motion: no-preference)"
   );
 
-  // A hidden, fixed ASCII circuit diagram. The pointer acts as a small
-  // revealing brush: characters never travel, rotate or change identities.
-  const TILE = [
-    "o-----+      +-----o    ",
-    "      |  01  |          ",
-    "  10  +--[R]-+---o      ",
-    "  01       ..      |    ",
-    "     o----+   +--[C]+   ",
-    "          |   |         ",
-    "  +-------+---+----o    ",
-    "  |   1010       .      ",
-    "  o       +------+      ",
-    "       01 |      |  1   ",
-    "     o----+      o  0   ",
-    "  .         01     .    ",
-    "o--[R]---+   +-----o    ",
-    "         |   |          ",
-    "   +-----+---+--[C]--o  ",
-    "   |             10     ",
-    "   o    0101            ",
-    "         .    .      :  "
-  ];
-  const TILE_W = 24;
-  const GRID_X = 10;
-  const GRID_Y = 15;
+  // A concealed field of small, randomized ASCII punctuation. Its
+  // position and symbol are fixed so sweeping the cursor reveals the same field.
+  const SYMBOLS = ["+", "&", "~", "*", "+", "~", "*", ":", ".", "-", "=", "#", "%", "/", "\\", "|", "^", "!"];
+  const GRID_X = 7;
+  const GRID_Y = 10;
   const FADE_MS = 640;
   const MIN_SPEED = 0.32;
-  const MAX_CELLS = 350;
+  const MAX_CELLS = 620;
   const visible = new Map();
 
   let canvas = null;
@@ -91,14 +71,12 @@
   }
 
   function symbolAt(col, row) {
-    const char = TILE[row % TILE.length][col % TILE_W] || " ";
-    if (char !== " ") return char;
-    // Stable, sparse data bits in the gaps; no random flicker on revisit.
-    const hash = (Math.imul(col + 31, 73856093) ^ Math.imul(row + 17, 19349663)) >>> 0;
-    if (hash % 9 === 0) return "1";
-    if (hash % 9 === 1) return "0";
-    if (hash % 9 === 2) return ".";
-    return " ";
+    // A deterministic spatial hash randomizes the field without flicker.
+    let hash = Math.imul(col + 31, 374761393) + Math.imul(row + 17, 668265263);
+    hash = Math.imul(hash ^ (hash >>> 13), 1274126177);
+    hash = (hash ^ (hash >>> 16)) >>> 0;
+    if (hash % 7 === 0) return " ";
+    return SYMBOLS[(hash >>> 8) % SYMBOLS.length];
   }
 
   function opacityAt(cell, now) {
@@ -116,10 +94,10 @@
     context.rect(0, 0, Math.max(0, panelLeft), height);
     context.rect(panelRight, 0, Math.max(0, width - panelRight), height);
     context.clip();
-    context.font = '600 14px ui-monospace, Consolas, "Liberation Mono", monospace';
+    context.font = '600 10.5px ui-monospace, Consolas, "Liberation Mono", monospace';
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.shadowBlur = 3;
+    context.shadowBlur = 1.5;
 
     for (const [key, cell] of visible) {
       if (now - cell.born >= FADE_MS) {
@@ -136,7 +114,7 @@
   }
 
   function reveal(x, y, side, now, strength) {
-    const radius = 33 + 10 * strength;
+    const radius = 30 + 10 * strength;
     const minCol = Math.max(0, Math.floor((x - radius) / GRID_X));
     const maxCol = Math.min(Math.floor(width / GRID_X), Math.ceil((x + radius) / GRID_X));
     const minRow = Math.max(0, Math.floor((y - radius) / GRID_Y));
