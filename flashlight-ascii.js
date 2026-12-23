@@ -12,8 +12,8 @@
   const SYMBOLS = ["+", "&", "~", "*", "+", "~", "*", ":", ".", "-", "=", "#", "%", "/", "\\", "|", "^", "!"];
   const GRID_X = 7;
   const GRID_Y = 10;
-  const HOLD_MS = 90;
-  const FADE_MS = 560;
+  const HOLD_MS = 55;
+  const FADE_MS = 400;
   const LIFETIME_MS = HOLD_MS + FADE_MS;
   const MIN_SPEED = 0.28;
   const MAX_CELLS = 680;
@@ -145,7 +145,7 @@
   function reveal(x0, y0, x1, y1, side, now, strength) {
     // A continuous, softly feathered brush sweeps along the pointer path.
     // Faster sweeps widen the brush, and each grid cell is evaluated just once.
-    const radius = 25 + 23 * strength;
+    const radius = 11 + 10 * strength;
     const minCol = Math.max(0, Math.floor((Math.min(x0, x1) - radius) / GRID_X));
     const maxCol = Math.min(Math.floor(width / GRID_X), Math.ceil((Math.max(x0, x1) + radius) / GRID_X));
     const minRow = Math.max(0, Math.floor((Math.min(y0, y1) - radius) / GRID_Y));
